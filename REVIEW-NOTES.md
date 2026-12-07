@@ -1,6 +1,6 @@
 # REVIEW-NOTES (for the fact-checker)
 
-Status: local draft, two commits, nothing pushed, no GitHub repo, no PyPI. Date of all page reads: 2026-12-07 (America/New_York).
+Status: public on GitHub at https://github.com/mylessaulibio/undo-catalog since 2026-12-07. No PyPI. Date of all page reads: 2026-12-07 (America/New_York).
 
 This file was updated after the 2026-12-07 fact-check (`/workspace/content/research/undo-catalog-factcheck-2026-12-07.md`) and the CoS voice check were applied.
 
@@ -83,8 +83,8 @@ Applied as follows:
 | 15 | Sibling repo descriptions | GitHub About text, previously fetched 2026-12-07 and confirmed in the fact-check |
 | 16 | Brake Drill CTA: "Take the free Brake Drill self-check. Ten questions, no pitch" | CoS exact wording. The live page at https://killswitch.aihabits.ai says "10 questions" and "Free, no pitch." It does not say "private." The earlier "private" wording was removed. |
 | 17 | Python 3 only, nothing to install | Standard library only. Re-run here on Python 3.13.5 |
-| 18 | `scripts/validate.py` runs in CI on every push and pull request; it checks shape only | `.github/workflows/validate.yml`. The workflow has not run remotely, because the repo is not on GitHub yet |
-| 19 | The clone URL `https://github.com/mylessaulibio/undo-catalog.git` | Still does not exist. The clone line was not run. All other README commands were re-run locally after the edits |
+| 18 | `scripts/validate.py` runs in CI on every push and pull request; it checks shape only | `.github/workflows/validate.yml`. CI passed on GitHub on 2026-12-07 (run 47870935643) |
+| 19 | The clone URL `https://github.com/mylessaulibio/undo-catalog.git` | Live since 2026-12-07. The README commands were re-run from a fresh clone of the public repo and passed |
 | 20 | Gmail 30-day trash window in the README example and in the Gmail trash row | Still from Gmail Help (https://support.google.com/mail/answer/7401), which describes the Gmail app. The row's notes already say this |
 
 Voice wording from CoS was applied on the disclaimer sentence, the UNKNOWN count sentence ("Nine rows say UNKNOWN. That's on purpose."), "the cited docs describe the send", "This catalog is where you look up that third one.", "The catalog doesn't run a test...", and the Brake Drill CTA. The UNKNOWN definition in the labels list was left unchanged.
