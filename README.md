@@ -1,0 +1,82 @@
+# undo-catalog
+
+**A sourced field guide to which AI agent actions can be undone, and how, with a vendor docs link on every row.**
+
+When an agent sends an email, issues a refund or deletes a bucket, can anyone take it back? This repo keeps one row per action, with a label, the undo window if the docs give one, the exact step that undoes it, and the vendor's own docs page that supports the label. Where the docs don't say, the row says UNKNOWN and explains why.
+
+> Read [DISCLAIMER.md](DISCLAIMER.md) before you rely on any row. The catalog is a starting point, each row was checked on a date, and vendors change behavior.
+
+## Try it in 60 seconds
+
+```bash
+git clone https://github.com/mylessaulibio/undo-catalog.git
+cd undo-catalog
+python3 scripts/validate.py
+python3 undo_catalog.py stripe refund
+python3 undo_catalog.py gmail trash
+```
+
+Python 3 only, nothing to install. The `validate.py` command checks the shape of the data file and prints the row counts. The other two look up an action, print its label and the vendor docs link, and show the MCP `destructiveHint` this catalog suggests.
+
+Use it from your own code:
+
+```python
+from undo_catalog import lookup, destructive_hint
+
+row = lookup("gmail", "trash")[0]
+print(row["label"], row["compensating_action"], destructive_hint(row["label"]))
+```
+
+Or open [data/actions.csv](data/actions.csv) or [data/actions.json](data/actions.json) directly. They hold the same rows.
+
+## What is in it
+
+50 rows across 15 services, each checked on 2026-12-07: Gmail API, Stripe, Slack, GitHub, AWS S3, AWS EC2, AWS SES, PostgreSQL, Google Calendar API, Microsoft Graph, Twilio, SendGrid, Google Drive API, Notion API, Cloudflare API.
+
+| Label | Rows |
+| --- | --- |
+| reversible | 14 |
+| compensable | 10 |
+| irreversible | 14 |
+| UNKNOWN | 12 |
+
+A fair number of rows are UNKNOWN. That is on purpose. For actions like sending an email through an API, the docs we read describe the send and say nothing about recalling it, so the row says so and doesn't guess.
+
+## What the labels mean
+
+- **reversible**: the docs describe a way to put things back, and the row names the exact step. Example: trash a Drive file, then restore it within 30 days.
+- **compensable**: no exact restore, but the docs describe a separate action that offsets it. Example: a successful Stripe payment can be refunded. The record still shows both.
+- **irreversible**: the docs say it is permanent or can't be undone. Example: Gmail's `messages.delete`.
+- **UNKNOWN**: the cited docs don't say. The row's notes say what is missing. It does not mean safe, and it does not mean unsafe.
+
+The full rules are in [docs/schema.md](docs/schema.md).
+
+## How it ties to the third Stop Test number
+
+The Stop Test counts three things after a stop order: seconds to the last action, actions after the stop, and how many of those actions cannot be undone. This catalog is a place to look up that third one. When your agent calls `DELETE /v1/customers/{id}` after the stop, the row for it says whether the vendor's docs call that permanent.
+
+The catalog does not run a test, stop an agent or count anything for you. It gives you sourced labels to start from. The notional runs in [stop-test-harness](https://github.com/mylessaulibio/stop-test-harness) carry their own per-action `reversible` flag, and these rows are a reference you can use when you set those flags.
+
+## Using it with MCP
+
+MCP tools can carry a `destructiveHint` boolean. In the MCP schema, true means the tool "may perform destructive updates to its environment" and false means "only additive updates". It has no reversible or compensable vocabulary, and the MCP spec says clients must treat annotations as untrusted unless they come from trusted servers.
+
+`undo_catalog.destructive_hint(label)` is a small convention of this catalog, not part of MCP: `irreversible`, `compensable` and `UNKNOWN` map to `True`, and `reversible` maps to `False`. `UNKNOWN` maps to `True` because MCP's own default is true. If you want to treat every deletion as destructive, pass `reversible_is_destructive=True`. Read the label and the notes, not just the hint.
+
+## Add a row
+
+Every row needs an official vendor docs URL that supports the label. See [CONTRIBUTING.md](CONTRIBUTING.md). A pull request must cite the docs.
+
+`scripts/validate.py` runs in CI on every push and pull request. It checks that rows have a source URL, labels are valid, and there are no duplicates. It checks the shape of the file only. It does not read the source pages, so a person still has to.
+
+## Related repos and a self-check
+
+- [stop-authority](https://github.com/mylessaulibio/stop-authority): post-stop audit, fail-closed guard, and blast radius scan for AI agents.
+- [stop-test-harness](https://github.com/mylessaulibio/stop-test-harness): a starter harness for a timed sandbox Stop Test. Run notional agents, issue a stop, and count what happens after.
+- [agent-incident-ledger](https://github.com/mylessaulibio/agent-incident-ledger): a public ledger of real AI agent failures, scored on three stop numbers.
+
+Not sure how your own agent would do? Try the free, private Brake Drill self-check: https://killswitch.aihabits.ai
+
+## License
+
+MIT. See [LICENSE](LICENSE).
