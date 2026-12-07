@@ -17,8 +17,8 @@ JSON_PATH = ROOT / "data" / "actions.json"
 
 COLUMNS = [
     "id", "service", "action", "api_endpoint_or_method", "label", "undo_window",
-    "compensating_action", "notes", "source_url", "extra_source_urls", "evidence",
-    "checked_date",
+    "compensating_action", "notes", "source_url", "endpoint_source_url",
+    "extra_source_urls", "evidence", "checked_date",
 ]
 LABELS = {"reversible", "compensable", "irreversible", "UNKNOWN"}
 REQUIRED = ["id", "service", "action", "api_endpoint_or_method", "label",
@@ -53,7 +53,10 @@ def check(rows, header):
             errors.append("%s: id must be lowercase letters, digits, dots and dashes" % where)
         if row["checked_date"] and not DATE_RE.match(row["checked_date"]):
             errors.append("%s: checked_date must look like 2026-12-07" % where)
-        for url in [row["source_url"]] + row["extra_source_urls"].split():
+        urls = [row["source_url"]] + row["extra_source_urls"].split()
+        if row["endpoint_source_url"].strip():
+            urls.append(row["endpoint_source_url"].strip())
+        for url in urls:
             if url and not url.startswith("https://"):
                 errors.append("%s: source URL must start with https:// (got '%s')" % (where, url))
         if row["label"] in ("reversible", "compensable") and not row["compensating_action"].strip():
