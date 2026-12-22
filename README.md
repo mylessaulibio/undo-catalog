@@ -69,7 +69,7 @@ MCP tools can carry a `destructiveHint` boolean. In the MCP schema (2026-07-28),
 
 Every row needs an official vendor docs URL that supports the label. See [CONTRIBUTING.md](CONTRIBUTING.md). A pull request must cite the docs.
 
-`scripts/validate.py` runs in CI on every push and pull request. It checks that rows have a source URL, labels are valid, and there are no duplicates. It checks the shape of the file only. It does not read the source pages, so a person still has to.
+`scripts/validate.py` runs in CI on every push to `main` and every pull request. It checks that rows have a source URL, labels are valid, and there are no duplicates. It checks the shape of the file only. It does not read the source pages, so a person still has to.
 
 Last tested on Dec 22, 2026: Ubuntu 26.04 Linux with Python 3.10.22 and 3.13.18, macOS 26.7.3 (arm64) with Python 3.10.11 and 3.13.17, and Windows Server 2025 with Python 3.10.11 and 3.13.17. On each, `scripts/validate.py` passed (51 rows, 15 services), rebuilding `data/actions.json` from `data/actions.csv` gave no difference, and the `undo_catalog.py` lookups for `stripe refund` and `gmail trash` ran. This checks the shape of the data only. It does not read the vendor docs pages. These checks are scheduled to run weekly on Mondays. See the [workflow runs](https://github.com/mylessaulibio/undo-catalog/actions/workflows/validate.yml).
 
