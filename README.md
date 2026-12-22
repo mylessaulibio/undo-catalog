@@ -4,6 +4,8 @@
 
 **A sourced field guide to which AI agent actions can be undone, and how, with a vendor docs link on every row.**
 
+Tested on Windows, macOS and Linux. [See the test runs](https://github.com/mylessaulibio/undo-catalog/actions/workflows/validate.yml).
+
 When an agent sends an email, issues a refund or deletes a bucket, can anyone take it back? This repo keeps one row per action, with a label, the undo window if the docs give one, the exact step that undoes it, and the vendor's own docs page that supports the label. Where the docs don't say, the row says UNKNOWN and explains why.
 
 > Read [DISCLAIMER.md](DISCLAIMER.md) before you rely on any row. The catalog is a starting point. Each row was checked on a date, and vendors change behavior.
