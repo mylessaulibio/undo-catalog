@@ -83,6 +83,18 @@ Last tested on Dec 22, 2026: Ubuntu 26.04 Linux with Python 3.10.22 and 3.13.18,
 
 Not sure how your own agent would do? Take the free Brake Drill self-check. Ten questions, no pitch: https://killswitch.aihabits.ai
 
+## Want this running in-house?
+
+When someone presses stop, what does your agent still do? We find out together in two weeks, on one agent, in your staging copy.
+
+Your team stays at the keyboard. I never touch your systems, data or keys.
+
+**Ready to start:** one agent picked, one person who can press stop, a backup, and a staging copy.
+
+**Complete when:** your team has timed the stop, listed what still happened after it, and watched the check refuse an action. Every open gap has an owner and a date.
+
+Start with a [free 15-minute call](https://calendly.com/myles-aihabits/score-read-back).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
