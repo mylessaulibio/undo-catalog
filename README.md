@@ -81,7 +81,7 @@ Last tested on Dec 22, 2026: Ubuntu 26.04 Linux with Python 3.10.22 and 3.13.18,
 - [stop-test-harness](https://github.com/mylessaulibio/stop-test-harness): a starter harness for a timed sandbox Stop Test. Run notional agents, issue a stop, and count what happens after.
 - [agent-incident-ledger](https://github.com/mylessaulibio/agent-incident-ledger): a public ledger of real AI agent failures, scored on three stop numbers.
 
-Not sure how your own agent would do? Take the free Brake Drill self-check. Ten questions, no pitch: https://killswitch.aihabits.ai
+Not sure how your own agent would do? Take the free Brake Drill self-check. Ten questions, no pitch: https://killswitch.aihabits.ai/?utm_source=github&utm_medium=repo&utm_campaign=undo-catalog
 
 ## Want this running in-house?
 
@@ -93,7 +93,7 @@ Your team stays at the keyboard. I never touch your systems, data or keys.
 
 **Complete when:** your team has timed the stop, listed what still happened after it, and watched the check refuse an action. Every open gap has an owner and a date.
 
-Start with a [free 15-minute call](https://calendly.com/myles-aihabits/score-read-back).
+Start with a [free 15-minute call](https://calendly.com/myles-aihabits/score-read-back?utm_source=github&utm_medium=repo&utm_campaign=undo-catalog).
 
 ## License
 
