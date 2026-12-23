@@ -5,6 +5,8 @@ name: validate
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
   pull_request:
   schedule:
     # 29 10 * * 1 UTC is Monday 5:29 AM ET while US Eastern is on standard time (UTC-5),
